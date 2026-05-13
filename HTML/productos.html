@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos – Bookline</title>
+  <link rel="stylesheet" href="../Css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar container">
+      <a href="index.html" class="nav-logo"><img src="../assets/bookline_logo_nav.png" alt="Bookline"></a>
+      <ul class="nav-links">
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="index.html#beneficios">Beneficios</a></li>
+        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+        <li><a href="quienes-somos.html">Quiénes somos</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="index.html#contacto" class="login-btn">Login</a>
+        <a href="index.html#contacto" class="demo-btn">Pide tu demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Productos</h1>
+      <p class="subtitle">Asistentes de IA para voz y WhatsApp diseñados para restaurantes y hoteles, conectados con tu software de reservas para dar atención 24/7 en varios idiomas.</p>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="container">
+      <h2>Soluciones principales</h2>
+      <p class="section-intro">Automatiza la atención sin perder personalización. Nuestros asistentes entienden contexto, disponibilidad y reglas de operación de tu negocio.</p>
+      <div class="cards">
+        <article id="asistentes-voz" class="card">
+          <img src="../assets/Llamada.jpeg" alt="Asistente de voz" loading="lazy" decoding="async">
+          <h3>Asistentes de voz</h3>
+          <p>Atienden llamadas entrantes 24/7 para crear, modificar y confirmar reservas. Responden dudas frecuentes, capturan datos clave y escalan al equipo humano cuando corresponde.</p>
+        </article>
+        <article id="asistentes-whatsapp" class="card">
+          <img src="../assets/Imagen whatsapp.jpeg" alt="Asistente de WhatsApp" loading="lazy" decoding="async">
+          <h3>Asistentes de WhatsApp</h3>
+          <p>Gestionan conversaciones en tiempo real: reservas, cambios de horario, confirmaciones, recordatorios y respuestas automáticas en el canal favorito de tus clientes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="container">
+      <h2>Integración nativa con hospitality</h2>
+      <p class="section-intro">La diferencia de Bookline: no somos un chatbot aislado. Nos integramos con motores de reservas y PMS para actuar sobre datos reales de disponibilidad.</p>
+      <div class="benefit-grid">
+        <div class="benefit-item">
+          <h3>Integración con software de reservas</h3>
+          <p>Sincronización con agenda, aforos, turnos y políticas para evitar errores y confirmar en tiempo real.</p>
+        </div>
+        <div class="benefit-item">
+          <h3>Atención 24/7</h3>
+          <p>Captura demanda fuera de horario y en horas pico sin aumentar carga operativa del equipo.</p>
+        </div>
+        <div class="benefit-item">
+          <h3>Experiencia multilingüe</h3>
+          <p>Atiende clientes locales e internacionales en varios idiomas para no perder reservas de turistas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>Descubre qué producto encaja mejor con tu negocio</h2>
+      <a href="index.html#contacto" class="cta-btn large">Solicitar demo gratuita</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>Bookline</h3>
+        <p>IA conversacional para restaurantes y hoteles.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="productos.html#asistentes-voz">Asistentes de voz</a></li>
+          <li><a href="productos.html#asistentes-whatsapp">Asistentes de WhatsApp</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <ul>
+          <li>+34 993 803 348</li>
+          <li><a href="mailto:digame@bookline.ai">digame@bookline.ai</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <p class="legal">© 2026 Bookline. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="bookline-chatbot"></div>
+  <script src="../js/script.js"></script>
+  <script type="module" src="../js/chatbot.js"></script>
+</body>
+</html>

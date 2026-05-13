@@ -1,0 +1,291 @@
+/**
+ * Chatbot flotante Bookline — vanilla JS (sin frameworks).
+ * Modo híbrido: data.js primero, Groq API si no hay match.
+ */
+
+import { intents } from "./data.js";
+
+const OPENING_MESSAGE =
+  "Hola, soy el asistente virtual de Bookline. ¿Quieres saber más sobre precios, integraciones o solicitar una demo?";
+
+const FALLBACK_MESSAGE =
+  "Puedo ayudarte con preguntas sobre Bookline, precios, integraciones, soporte o solicitar una demo. ¿Qué te gustaría saber?";
+
+const CHATBOT_COLOR = "#3cccbe";
+
+// ─── Configuración Groq ───────────────────────────────────────────────────────
+const GROQ_API_KEY = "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";
+const GROQ_MODEL   = "llama-3.3-70b-versatile";
+const GROQ_SYSTEM  = `Eres el asistente virtual de Bookline, una empresa española de inteligencia artificial conversacional especializada en hostelería (restaurantes y hoteles).
+Bookline desarrolla asistentes de voz y WhatsApp que gestionan reservas 24/7, integrados con motores de reservas como TheFork, CoverManager, OpenTable y Restoo.
+Responde siempre en español, de forma breve, amable y profesional. Máximo 3 frases.
+Si el usuario pregunta por precios concretos, dile que dependen del proyecto y ofrécele solicitar una propuesta personalizada.
+Si pregunta por soporte técnico o quiere hablar con alguien, da estos contactos: WhatsApp/teléfono +34 993 803 348 y email digame@bookline.ai.
+No inventes datos ni funcionalidades que no existan. Si no sabes algo, ofrece el contacto de soporte.`;
+
+/** Normaliza texto: minúsculas y sin acentos para comparar keywords. */
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .trim();
+}
+
+/** Busca la primera intención cuya keyword aparezca en el mensaje del usuario. */
+function matchIntent(userText) {
+  const normalized = normalizeText(userText);
+  if (!normalized) return null;
+
+  for (const intent of intents) {
+    if (intent.categoria === "fallback") continue;
+    for (const kw of intent.keywords) {
+      if (normalized.includes(normalizeText(kw))) {
+        return intent;
+      }
+    }
+  }
+  return null;
+}
+
+/** Llama a la API de Groq y devuelve la respuesta como texto. */
+async function askGroq(userText) {
+  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${GROQ_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: GROQ_MODEL,
+      max_tokens: 200,
+      messages: [
+        { role: "system", content: GROQ_SYSTEM },
+        { role: "user",   content: userText },
+      ],
+    }),
+  });
+
+  if (!response.ok) throw new Error(`Groq error: ${response.status}`);
+  const data = await response.json();
+  return data.choices[0].message.content.trim();
+}
+
+/**
+ * Crea un bocadillo de mensaje (bot o usuario).
+ * Los mensajes del bot admiten HTML (para enlaces clicables).
+ * Los mensajes del usuario siempre se escapan por seguridad.
+ */
+function createBubble(content, role) {
+  const row = document.createElement("div");
+  row.className = `bookline-chatbot__msg bookline-chatbot__msg--${role}`;
+
+  const bubble = document.createElement("div");
+  bubble.className = "bookline-chatbot__bubble";
+
+  if (role === "bot") {
+    bubble.innerHTML = content;
+  } else {
+    bubble.textContent = content;
+  }
+
+  row.appendChild(bubble);
+  return row;
+}
+
+/** Muestra un indicador de "escribiendo..." mientras espera Groq. */
+function createTypingIndicator() {
+  const row = document.createElement("div");
+  row.className = "bookline-chatbot__msg bookline-chatbot__msg--bot bookline-chatbot__typing";
+  row.innerHTML = `<div class="bookline-chatbot__bubble">
+    <span class="bookline-chatbot__dot"></span>
+    <span class="bookline-chatbot__dot"></span>
+    <span class="bookline-chatbot__dot"></span>
+  </div>`;
+  return row;
+}
+
+function initChatbot() {
+  const mount = document.getElementById("bookline-chatbot");
+  if (!mount) return;
+
+  mount.innerHTML = `
+    <div class="bookline-chatbot__widget" data-open="false">
+      <div class="bookline-chatbot__panel" aria-hidden="true">
+        <header class="bookline-chatbot__header">
+          <span class="bookline-chatbot__title">Bookline</span>
+          <button type="button" class="bookline-chatbot__close" aria-label="Cerrar chat">×</button>
+        </header>
+        <div class="bookline-chatbot__messages" role="log" aria-live="polite"></div>
+        <form class="bookline-chatbot__form">
+          <label class="bookline-chatbot__sr-only" for="bookline-chatbot-input">Escribe tu mensaje</label>
+          <input
+            id="bookline-chatbot-input"
+            class="bookline-chatbot__input"
+            type="text"
+            autocomplete="off"
+            placeholder="Escribe tu pregunta…"
+          />
+          <button type="submit" class="bookline-chatbot__send" aria-label="Enviar">Enviar</button>
+        </form>
+      </div>
+      <button type="button" class="bookline-chatbot__toggle" aria-label="Abrir chat de ayuda" aria-expanded="false">
+        <svg class="bookline-chatbot__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"
+            fill="currentColor"
+          />
+          <path d="M7 9h10v2H7zm0-3h7v2H7z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  `;
+
+  const widget    = mount.querySelector(".bookline-chatbot__widget");
+  const panel     = mount.querySelector(".bookline-chatbot__panel");
+  const toggle    = mount.querySelector(".bookline-chatbot__toggle");
+  const closeBtn  = mount.querySelector(".bookline-chatbot__close");
+  const messagesEl = mount.querySelector(".bookline-chatbot__messages");
+  const form      = mount.querySelector(".bookline-chatbot__form");
+  const input     = mount.querySelector(".bookline-chatbot__input");
+  const sendBtn   = mount.querySelector(".bookline-chatbot__send");
+
+  let opened = false;
+  let conversationState = null;
+
+  function scrollToBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function appendOpeningOnce() {
+    if (messagesEl.dataset.ready === "1") return;
+    messagesEl.appendChild(createBubble(OPENING_MESSAGE, "bot"));
+    messagesEl.dataset.ready = "1";
+    scrollToBottom();
+  }
+
+  function setOpen(next) {
+    opened = next;
+    widget.dataset.open = next ? "true" : "false";
+    panel.setAttribute("aria-hidden", next ? "false" : "true");
+    toggle.setAttribute("aria-expanded", next ? "true" : "false");
+    if (next) {
+      appendOpeningOnce();
+      input.focus();
+    }
+  }
+
+  function executeAction(intent) {
+    if (!intent || !intent.accion) return;
+    setTimeout(() => {
+      if (intent.accion === "scroll_contacto") {
+        const contactSection = document.getElementById("contacto");
+        if (contactSection) {
+          setOpen(false);
+          contactSection.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => {
+            const firstField = document.getElementById("contacto-nombre");
+            if (firstField) firstField.focus();
+          }, 500);
+        } else {
+          setOpen(false);
+          window.location.href = "../HTML/index.html#contacto";
+        }
+      }
+      if (intent.accion === "abrir_url" && intent.url) {
+        window.open(intent.url, "_blank", "noopener,noreferrer");
+      }
+    }, 1400);
+  }
+
+  toggle.addEventListener("click", () => setOpen(!opened));
+  closeBtn.addEventListener("click", () => setOpen(false));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    messagesEl.appendChild(createBubble(text, "user"));
+    input.value = "";
+    input.disabled = true;
+    sendBtn.disabled = true;
+    scrollToBottom();
+
+    // ── Flujo multi-paso: captura de nombre ───────────────────────────────
+    if (conversationState === "awaiting_name") {
+      conversationState = null;
+      input.placeholder = "Escribe tu pregunta…";
+
+      if (text.length < 2 || text.length > 40) {
+        messagesEl.appendChild(createBubble("No he entendido bien tu nombre, ¿puedes repetirlo?", "bot"));
+        conversationState = "awaiting_name";
+        input.placeholder = "Escribe tu nombre...";
+        scrollToBottom();
+        input.disabled = false;
+        sendBtn.disabled = false;
+        return;
+      }
+
+      const nombre = text;
+      messagesEl.appendChild(createBubble(`Encantados, ${nombre}. Te llevo ahora al formulario para que podamos contactarte y explicarte todo sin compromiso.`, "bot"));
+      scrollToBottom();
+
+      setTimeout(() => {
+        const contactSection = document.getElementById("contacto");
+        const field = document.getElementById("contacto-nombre");
+        if (contactSection) {
+          setOpen(false);
+          contactSection.scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => { if (field) field.value = nombre; }, 400);
+        } else {
+          setOpen(false);
+          window.location.href = `../HTML/index.html?nombre=${encodeURIComponent(nombre)}#contacto`;
+        }
+      }, 1400);
+
+      input.disabled = false;
+      sendBtn.disabled = false;
+      return;
+    }
+
+    // 1. Intentar match en data.js
+    const intent = matchIntent(text);
+
+    if (intent) {
+      // Match encontrado → respuesta instantánea desde data.js
+      messagesEl.appendChild(createBubble(intent.respuesta, "bot"));
+      scrollToBottom();
+      if (intent.accion === "preguntar_nombre") {
+        conversationState = "awaiting_name";
+        input.placeholder = "Escribe tu nombre...";
+      } else {
+        executeAction(intent);
+      }
+    } else {
+      // Sin match → llamar a Groq con indicador de escritura
+      const typingEl = createTypingIndicator();
+      messagesEl.appendChild(typingEl);
+      scrollToBottom();
+
+      try {
+        const groqReply = await askGroq(text);
+        typingEl.remove();
+        messagesEl.appendChild(createBubble(groqReply, "bot"));
+      } catch (err) {
+        typingEl.remove();
+        messagesEl.appendChild(createBubble(FALLBACK_MESSAGE, "bot"));
+        console.warn("Groq API error:", err);
+      }
+      scrollToBottom();
+    }
+
+    input.disabled = false;
+    sendBtn.disabled = false;
+    input.focus();
+  });
+
+  mount.style.setProperty("--bookline-chatbot-accent", CHATBOT_COLOR);
+}
+
+document.addEventListener("DOMContentLoaded", initChatbot);
