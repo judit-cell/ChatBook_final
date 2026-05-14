@@ -572,9 +572,14 @@ a.nav-logo:hover img {
   margin-top: 0.5rem;
   border: none;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
 }
 .contact-form-submit:hover {
   background-color: #0da5a4;
+}
+.contact-form-submit:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
 }
 .form-msg {
   margin-top: 1rem;
@@ -897,6 +902,45 @@ a.nav-logo:hover img {
 /* Al abrir el chat, detener el pulso */
 .bookline-chatbot__widget[data-open="true"] .bookline-chatbot__toggle {
   animation: none;
+}
+
+.bookline-chatbot__decisions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.bookline-chatbot__decision-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 2px solid #3cccbe;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.bookline-chatbot__decision-btn--yes {
+  background-color: #3cccbe;
+  color: #fff;
+}
+
+.bookline-chatbot__decision-btn--yes:hover {
+  background-color: #2fb8ab;
+}
+
+.bookline-chatbot__decision-btn--no {
+  background-color: #fff;
+  color: #3cccbe;
+}
+
+.bookline-chatbot__decision-btn--no:hover {
+  background-color: #f0fffe;
+}
+
+.bookline-chatbot__decision-btn:active {
+  transform: scale(0.95);
 }
 
 /* ── Sección Propósito Visión Misión ── */

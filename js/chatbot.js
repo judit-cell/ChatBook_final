@@ -93,6 +93,31 @@ function createBubble(content, role) {
   return row;
 }
 
+/** Crea botones de decisión Sí/No para el flujo de contacto. */
+function createDecisionButtons(onYes, onNo) {
+  const row = document.createElement("div");
+  row.className = "bookline-chatbot__msg bookline-chatbot__msg--bot";
+
+  const wrap = document.createElement("div");
+  wrap.className = "bookline-chatbot__decisions";
+
+  const btnYes = document.createElement("button");
+  btnYes.className = "bookline-chatbot__decision-btn bookline-chatbot__decision-btn--yes";
+  btnYes.textContent = "Sí, me interesa";
+
+  const btnNo = document.createElement("button");
+  btnNo.className = "bookline-chatbot__decision-btn bookline-chatbot__decision-btn--no";
+  btnNo.textContent = "No, gracias";
+
+  btnYes.addEventListener("click", () => { row.remove(); onYes(); });
+  btnNo.addEventListener("click",  () => { row.remove(); onNo();  });
+
+  wrap.appendChild(btnYes);
+  wrap.appendChild(btnNo);
+  row.appendChild(wrap);
+  return row;
+}
+
 /** Muestra un indicador de "escribiendo..." mientras espera Groq. */
 function createTypingIndicator() {
   const row = document.createElement("div");
@@ -152,6 +177,7 @@ function initChatbot() {
 
   let opened = false;
   let conversationState = null;
+  let capturedName = null;
 
   function scrollToBottom() {
     messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -195,7 +221,7 @@ function initChatbot() {
       if (intent.accion === "abrir_url" && intent.url) {
         window.open(intent.url, "_blank", "noopener,noreferrer");
       }
-    }, 1400);
+    }, 3000);
   }
 
   toggle.addEventListener("click", () => setOpen(!opened));
@@ -227,22 +253,54 @@ function initChatbot() {
         return;
       }
 
-      const nombre = text;
-      messagesEl.appendChild(createBubble(`Encantados, ${nombre}. Te llevo ahora al formulario para que podamos contactarte y explicarte todo sin compromiso.`, "bot"));
+      capturedName = text;
+      conversationState = "awaiting_email";
+      input.placeholder = "Tu email...";
+      messagesEl.appendChild(createBubble(`¡Encantados, ${capturedName}! ¿Y cuál es tu email?`, "bot"));
+      scrollToBottom();
+      input.disabled = false;
+      sendBtn.disabled = false;
+      return;
+    }
+
+    // ── Flujo multi-paso: captura de email ────────────────────────────────
+    if (conversationState === "awaiting_email") {
+      conversationState = null;
+      input.placeholder = "Escribe tu pregunta…";
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(text)) {
+        messagesEl.appendChild(createBubble("No reconozco ese email, ¿puedes escribirlo de nuevo?", "bot"));
+        conversationState = "awaiting_email";
+        input.placeholder = "Tu email...";
+        scrollToBottom();
+        input.disabled = false;
+        sendBtn.disabled = false;
+        return;
+      }
+
+      const email  = text;
+      const nombre = capturedName;
+      capturedName = null;
+      messagesEl.appendChild(createBubble(`Perfecto, ${nombre}. Te llevo ahora al formulario para que podamos contactarte sin compromiso.`, "bot"));
       scrollToBottom();
 
       setTimeout(() => {
         const contactSection = document.getElementById("contacto");
-        const field = document.getElementById("contacto-nombre");
+        const fieldNombre = document.getElementById("contacto-nombre");
+        const fieldEmail  = document.getElementById("contacto-email");
         if (contactSection) {
           setOpen(false);
           contactSection.scrollIntoView({ behavior: "smooth" });
-          setTimeout(() => { if (field) field.value = nombre; }, 400);
+          setTimeout(() => {
+            if (fieldNombre) fieldNombre.value = nombre;
+            if (fieldEmail)  fieldEmail.value  = email;
+          }, 400);
         } else {
           setOpen(false);
-          window.location.href = `../HTML/index.html?nombre=${encodeURIComponent(nombre)}#contacto`;
+          window.location.href = `../HTML/index.html?nombre=${encodeURIComponent(nombre)}&email=${encodeURIComponent(email)}#contacto`;
         }
-      }, 1400);
+      }, 3000);
 
       input.disabled = false;
       sendBtn.disabled = false;
@@ -257,8 +315,27 @@ function initChatbot() {
       messagesEl.appendChild(createBubble(intent.respuesta, "bot"));
       scrollToBottom();
       if (intent.accion === "preguntar_nombre") {
-        conversationState = "awaiting_name";
-        input.placeholder = "Escribe tu nombre...";
+        input.disabled = true;
+        sendBtn.disabled = true;
+        const decisions = createDecisionButtons(
+          () => {
+            conversationState = "awaiting_name";
+            input.placeholder = "Escribe tu nombre...";
+            input.disabled = false;
+            sendBtn.disabled = false;
+            messagesEl.appendChild(createBubble("¡Genial! ¿Cómo te llamas?", "bot"));
+            scrollToBottom();
+            input.focus();
+          },
+          () => {
+            input.disabled = false;
+            sendBtn.disabled = false;
+            messagesEl.appendChild(createBubble("¡Sin problema! Estoy aquí si tienes más preguntas.", "bot"));
+            scrollToBottom();
+          }
+        );
+        messagesEl.appendChild(decisions);
+        scrollToBottom();
       } else {
         executeAction(intent);
       }

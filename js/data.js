@@ -21,7 +21,7 @@ export const intents = [
       "cuéntame", "cuentame", "cuéntame más", "cuentame mas",
       "me interesa saber más", "me interesa saber mas"
     ],
-    respuesta: `Bookline es una empresa de inteligencia artificial conversacional especializada en hostelería. Desarrollamos asistentes de voz y WhatsApp que gestionan reservas 24/7, integrados con los principales motores del sector: TheFork, CoverManager, OpenTable, Restoo y muchos otros. ¿Quieres que te expliquemos cómo encajaría en tu negocio? Si es así, <strong>¿cómo te llamas?</strong>`,
+    respuesta: `Bookline es una empresa de inteligencia artificial conversacional especializada en hostelería. Desarrollamos asistentes de voz y WhatsApp que gestionan reservas 24/7, integrados con los principales motores del sector: TheFork, CoverManager, OpenTable, Restoo y muchos otros. ¿Quieres que te expliquemos cómo encajaría en tu negocio?`,
     accion: "preguntar_nombre",
   },
 
@@ -60,7 +60,7 @@ export const intents = [
       "se integra", "con qué sistemas", "qué sistemas", "qué software",
       "sistemas de reservas", "plataformas", "con qué trabaja", "reservas online"
     ],
-    respuesta: `Nuestros asistentes de voz y WhatsApp se integran con los principales motores de reservas del sector: TheFork, CoverManager, OpenTable, Restoo y muchos otros. ¿Quieres que te expliquemos cómo encajaría en tu negocio? Si es así, <strong>¿cómo te llamas?</strong>`,
+    respuesta: `Nuestros asistentes de voz y WhatsApp se integran con los principales motores de reservas del sector: TheFork, CoverManager, OpenTable, Restoo y muchos otros. ¿Quieres que te expliquemos cómo encajaría en tu negocio?`,
     accion: "preguntar_nombre",
   },
 
@@ -172,7 +172,7 @@ Si tienes problemas para entrar, contacta con nuestro equipo:<br>
       "cómo trabaja", "explícame",
       "como funciona", "que hace", "como va", "explícame más", "explicame mas"
     ],
-    respuesta: `Bookline automatiza la gestión de llamadas y WhatsApp: realiza reservas, responde preguntas frecuentes, gestiona cambios y confirma citas, todo 24/7 y en varios idiomas. ¿Quieres ver cómo funcionaría en tu negocio? Si es así, <strong>¿cómo te llamas?</strong>`,
+    respuesta: `Bookline automatiza la gestión de llamadas y WhatsApp: realiza reservas, responde preguntas frecuentes, gestiona cambios y confirma citas, todo 24/7 y en varios idiomas. ¿Quieres ver cómo funcionaría en tu negocio?`,
     accion: "preguntar_nombre",
   },
 
