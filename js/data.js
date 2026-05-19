@@ -1,8 +1,8 @@
 /**
  * Base de datos de intenciones del chatbot Bookline.
  * Cada intent: categoría, palabras clave y respuesta.
- * accion: "scroll_contacto" → scroll al formulario
- * accion: "abrir_url"       → abre URL en nueva pestaña
+ * accion: "scroll_contacto"  → scroll al formulario
+ * accion: "preguntar_nombre" → muestra botones Sí/No antes de capturar datos
  */
 
 export const intents = [
@@ -50,6 +50,33 @@ export const intents = [
       "Los precios dependen del número de locales, canales (voz y/o WhatsApp) y las integraciones. Podemos adaptarlo a tu negocio para maximizar el retorno. ¿Quieres que te preparemos una propuesta personalizada?",
   },
 
+  // ─── Precio multilocal ───────────────────────────────────────────────────
+  {
+    categoria: "precio_multilocal",
+    keywords: [
+      "varios restaurantes", "varios hoteles", "varios locales",
+      "varios establecimientos", "varios sitios",
+      "2 restaurantes", "3 restaurantes", "4 restaurantes", "5 restaurantes",
+      "2 hoteles", "3 hoteles", "4 hoteles", "5 hoteles",
+      "dos restaurantes", "tres restaurantes", "cuatro restaurantes",
+      "dos hoteles", "tres hoteles", "cuatro hoteles",
+      "cadena de restaurantes", "cadena de hoteles", "cadena hostelera",
+      "grupo de restaurantes", "grupo de hoteles", "grupo hostelero",
+      "grupo gastronómico", "grupo gastronomico",
+      "franquicia", "franquicias",
+      "múltiples locales", "multiples locales",
+      "múltiples establecimientos", "multiples establecimientos",
+      "tengo locales", "tenemos locales", "tengo restaurantes", "tenemos restaurantes",
+      "tengo hoteles", "tenemos hoteles",
+      "expandir", "escalar", "escalabilidad",
+      "precio para varios", "coste para varios", "cuánto para varios",
+      "descuento por volumen", "precio por volumen", "tarifa grupo",
+      "tarifa cadena", "contrato multilocal"
+    ],
+    respuesta: `Los precios dependen del número de locales, canales (voz y/o WhatsApp) y las integraciones necesarias. Para grupos y cadenas trabajamos con tarifas adaptadas al volumen — cuantos más locales, mayor el retorno. ¿Quieres que te preparemos una propuesta personalizada para tu grupo?`,
+    accion: "preguntar_nombre",
+  },
+
   // ─── Integraciones ────────────────────────────────────────────────────────
   {
     categoria: "integraciones",
@@ -92,27 +119,88 @@ export const intents = [
 
   // ─── Soporte técnico ──────────────────────────────────────────────────────
   {
+    categoria: "incidencia_urgente",
+    keywords: [
+      "se ha caído", "se cayo", "ha dejado de funcionar", "dejo de funcionar",
+      "bot caído", "bot caido", "asistente caído", "asistente caido",
+      "el bot no responde", "el asistente no responde",
+      "no está funcionando", "no esta funcionando",
+      "llamadas a mi teléfono", "llamadas a mi telefono",
+      "me están entrando las llamadas", "me estan entrando las llamadas",
+      "las llamadas no llegan al bot", "el bot no coge las llamadas",
+      "no coge el teléfono", "no coge el telefono",
+      "el teléfono suena en mi restaurante", "el telefono suena en mi restaurante",
+      "problema urgente", "es urgente", "urgente",
+      "incidencia", "fallo crítico", "fallo critico",
+      "error crítico", "error critico",
+      "no atiende llamadas", "no gestiona reservas",
+      "whatsapp no responde", "el whatsapp no funciona",
+      "bot de whatsapp caído", "bot de whatsapp caido",
+      "no manda confirmaciones", "no envía confirmaciones",
+      "no envia confirmaciones", "recordatorios no llegan"
+    ],
+    respuesta: `⚠️ Entendemos que esto es urgente — cada llamada perdida es una reserva que no entra.<br><br>
+Contacta ahora con nuestro equipo de soporte técnico:<br><br>
+<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 WhatsApp — respuesta inmediata</a><br>
+<a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a><br>
+<a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a><br><br>
+Indícanos el nombre de tu negocio y que es una incidencia urgente para atenderte con prioridad.`,
+    accion: null,
+  },
+
+  // ─── Soporte técnico no urgente ───────────────────────────────────────────
+  {
     categoria: "soporte_tecnico",
     keywords: [
-      "soporte", "ayuda", "necesito ayuda", "necesito soporte",
-      "mi bot no funciona", "el bot no funciona", "no funciona",
-      "he tenido problemas", "tengo problemas", "he tenido un problema",
+      "soporte", "ayuda técnica", "ayuda tecnica",
+      "necesito soporte", "necesito ayuda",
       "tengo un problema", "hay un problema", "hay un error",
-      "problema con mi bot", "problema con el bot", "problemas con mi bot",
-      "qué hago si", "que hago si", "qué hago", "que hago",
-      "no responde", "no va", "algo va mal", "va mal",
-      "fallo", "error", "ha fallado", "ha dejado de funcionar",
-      "dejó de funcionar", "dejo de funcionar", "no está funcionando",
-      "no esta funcionando", "incidencia", "asistencia técnica",
-      "asistencia tecnica", "quiero cambiar horarios", "cambiar configuración",
-      "cambiar configuracion", "modificar mi asistente", "actualizar mi bot",
-      "cambiar datos", "cambiar información", "cambiar informacion"
+      "algo va mal", "va mal", "fallo", "error",
+      "no va bien", "no funciona bien", "funciona mal",
+      "problema con mi bot", "problema con el bot",
+      "el bot dice algo incorrecto", "responde mal",
+      "el bot se equivoca", "información desactualizada",
+      "respuesta incorrecta", "datos incorrectos",
+      "asistencia técnica", "asistencia tecnica"
     ],
-    respuesta: `Lamentamos que estés teniendo problemas. Nuestro equipo de soporte está aquí para ayudarte cuanto antes:<br><br>
+    respuesta: `Lamentamos que estés teniendo problemas. Nuestro equipo de soporte está aquí para ayudarte:<br><br>
 <a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
 <a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a><br>
 <a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a><br><br>
-Estamos aquí para ayudarte.`,
+Cuéntanos qué está pasando y lo resolvemos lo antes posible.`,
+    accion: null,
+  },
+
+  // ─── Autogestión portal cliente ───────────────────────────────────────────
+  {
+    categoria: "autogestión",
+    keywords: [
+      "cambiar horarios", "actualizar horarios", "modificar horarios",
+      "cambiar mensaje", "cambiar el saludo", "modificar el saludo",
+      "cambiar mensaje de bienvenida", "actualizar mensaje",
+      "añadir pregunta frecuente", "añadir faq", "modificar faq",
+      "modificar respuestas del bot", "actualizar respuestas",
+      "cambiar el número", "cambiar teléfono", "actualizar teléfono",
+      "cambiar idioma", "cambiar idioma del bot",
+      "configurar", "configuración", "reconfigurar",
+      "cómo configuro", "como configuro",
+      "cómo cambio", "como cambio",
+      "cómo modifico", "como modifico",
+      "cómo actualizo", "como actualizo",
+      "modificar mi bot", "editar mi bot", "editar mi asistente",
+      "personalizar mi bot", "personalizar mi asistente",
+      "ajustes del bot", "ajustes de mi asistente",
+      "panel de configuración", "panel de control"
+    ],
+    respuesta: `Puedes gestionar todo esto directamente desde tu portal cliente, sin necesidad de contactar con nadie:<br><br>
+<strong>Desde el portal puedes:</strong><br>
+✅ Cambiar horarios y disponibilidad<br>
+✅ Modificar mensajes y respuestas del bot<br>
+✅ Actualizar preguntas frecuentes<br>
+✅ Revisar el historial de conversaciones<br>
+✅ Gestionar tu facturación<br><br>
+¿Quieres acceder ahora?`,
+    accion: "portal_facturacion",
   },
 
   // ─── Hablar con agente ────────────────────────────────────────────────────
@@ -139,7 +227,7 @@ Estaremos encantados de atenderte.`,
       "portal cliente", "mi cuenta", "acceder a mi cuenta", "login",
       "iniciar sesión", "entrar a mi cuenta", "panel de control",
       "dashboard", "área cliente", "área de cliente", "acceso cliente",
-      "plataforma", "app", "aplicación", "no puedo acceder",
+      "plataforma", "abrir app", "mi aplicación", "la aplicación de bookline", "no puedo acceder",
       "problema para entrar", "no puedo entrar"
     ],
     respuesta: `Puedes acceder a tu portal cliente aquí:<br><br>
@@ -147,8 +235,6 @@ Estaremos encantados de atenderte.`,
 Si tienes problemas para entrar, contacta con nuestro equipo:<br>
 <a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
 <a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a>`,
-    accion: "abrir_url",
-    url: "https://app.bookline.ai/signin",
   },
 
   // ─── Idiomas ──────────────────────────────────────────────────────────────
@@ -357,6 +443,101 @@ Si tu negocio es de otro sector, es posible que no seamos la solución más adec
     respuesta:
       "Perfecto. Te llevo al formulario para que puedas dejar tus datos y recibir una propuesta personalizada.",
     accion: "scroll_contacto",
+  },
+
+  // ─── Horarios ─────────────────────────────────────────────────────────────
+  {
+    categoria: "horarios",
+    keywords: [
+      "horario", "horarios", "cuando atiende", "cuándo atiende", "disponible",
+      "disponibilidad", "fuera de horario", "24 horas", "24/7", "fin de semana",
+      "festivos", "noche", "madrugada", "horario de atención"
+    ],
+    respuesta: `El asistente virtual de Bookline está disponible <strong>24/7, los 365 días del año</strong>, incluyendo noches, fines de semana y festivos.<br><br>
+Nuestro equipo humano de soporte atiende de <strong>lunes a viernes de 9:00 a 18:00 h</strong>.<br><br>
+¿Quieres ver cómo encajaría en tu negocio?`,
+    accion: "preguntar_nombre",
+  },
+
+  // ─── Idiomas soportados ───────────────────────────────────────────────────
+  {
+    categoria: "idiomas_soportados",
+    keywords: [
+      "idioma", "idiomas", "lengua", "lenguas", "inglés", "francés", "alemán",
+      "italiano", "portugués", "catalán", "multilingüe", "multilingue",
+      "habla inglés", "habla otros idiomas", "idiomas disponibles"
+    ],
+    respuesta: `Los asistentes de Bookline atienden en <strong>7 idiomas</strong>:<br><br>
+🇪🇸 Español &nbsp;·&nbsp; 🇬🇧 Inglés &nbsp;·&nbsp; 🇫🇷 Francés &nbsp;·&nbsp; 🇩🇪 Alemán<br>
+🇮🇹 Italiano &nbsp;·&nbsp; 🇵🇹 Portugués &nbsp;·&nbsp; Catalán<br><br>
+El asistente detecta automáticamente el idioma del cliente y responde en consecuencia. ¿Te gustaría saber más?`,
+    accion: "preguntar_nombre",
+  },
+
+  // ─── Integraciones PMS ───────────────────────────────────────────────────
+  {
+    categoria: "integraciones_pms",
+    keywords: [
+      "pms", "opera", "mews", "cloudbeds", "property management",
+      "sistema de gestión hotelera", "integración hotelera", "hotel",
+      "software hotel", "gestión hotelera", "pms hotelero"
+    ],
+    respuesta: `Bookline se integra con los principales <strong>PMS hoteleros</strong>, entre ellos <strong>Opera, Mews y Cloudbeds</strong>.<br><br>
+Las integraciones permiten consultar disponibilidad, gestionar reservas y actualizar datos en tiempo real desde el asistente.<br><br>
+Los detalles técnicos dependen de cada proyecto. ¿Quieres que te preparemos una demo personalizada?`,
+    accion: "preguntar_nombre",
+  },
+
+  // ─── Testimonios ─────────────────────────────────────────────────────────
+  {
+    categoria: "testimonios",
+    keywords: [
+      "clientes", "referencias", "casos de éxito", "quien usa bookline",
+      "quién usa bookline", "ejemplos", "testimonios", "goiko", "azotea",
+      "medplaya", "restaurante cliente", "hotel cliente", "caso real"
+    ],
+    respuesta: `Algunos de nuestros clientes:<br><br>
+🍔 <strong>Goiko</strong> — cadena de hamburgueserías líder en España<br>
+🍽️ <strong>Grupo Azotea</strong> — grupo de restauración premium en Madrid<br>
+🏖️ <strong>Medplaya</strong> — cadena hotelera con establecimientos en la costa española<br><br>
+Gestionan miles de reservas al mes con los asistentes de Bookline. ¿Quieres ver cómo funcionaría en tu negocio?`,
+    accion: "preguntar_nombre",
+  },
+
+  // ─── WhatsApp Business ───────────────────────────────────────────────────
+  {
+    categoria: "whatsapp_business",
+    keywords: [
+      "whatsapp business", "api de whatsapp", "api oficial", "meta",
+      "whatsapp api", "cuenta verificada", "número verificado",
+      "whatsapp oficial", "cuenta de empresa whatsapp"
+    ],
+    respuesta: `Sí, Bookline utiliza la <strong>API oficial de WhatsApp Business de Meta</strong>.<br><br>
+Esto garantiza que el número esté verificado, los mensajes sean seguros y la cuenta cumpla con las políticas de Meta. No se usan soluciones de terceros ni automatizaciones no oficiales.<br><br>
+¿Quieres que te expliquemos cómo integrarlo en tu negocio?`,
+    accion: "preguntar_nombre",
+  },
+
+  // ─── Facturación ─────────────────────────────────────────────────────────
+  {
+    categoria: "facturacion",
+    keywords: [
+      "factura", "facturas", "facturación", "facturacion",
+      "reclamar factura", "descargar factura", "ver factura",
+      "mis facturas", "factura pendiente", "factura incorrecta",
+      "error en la factura", "problema con la factura",
+      "cobro", "cobros", "me han cobrado", "cargo", "cargos",
+      "pago", "pagos", "mis pagos", "historial de pagos",
+      "mi cuenta", "gestionar cuenta", "datos de mi cuenta",
+      "mi suscripción", "mi suscripcion", "mi contrato",
+      "renovación", "renovacion", "baja", "darme de baja",
+      "cancelar suscripción", "cancelar suscripcion",
+      "plan contratado", "mi plan", "cambiar plan",
+      "información de mi cuenta", "informacion de mi cuenta"
+    ],
+    respuesta: `Puedes encontrar todos los datos asociados a tu facturación entrando en el portal cliente, en el apartado de facturación. Ahí podrás descargar toda la información relacionada a tu bot y cuenta.<br><br>
+¿Quieres acceder ahora al portal?`,
+    accion: "portal_facturacion",
   },
 
   // ─── Fallback ─────────────────────────────────────────────────────────────

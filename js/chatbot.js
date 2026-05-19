@@ -94,7 +94,7 @@ function createBubble(content, role) {
 }
 
 /** Crea botones de decisión Sí/No para el flujo de contacto. */
-function createDecisionButtons(onYes, onNo) {
+function createDecisionButtons(onYes, onNo, labelYes = "Sí, me interesa", labelNo = "No, gracias") {
   const row = document.createElement("div");
   row.className = "bookline-chatbot__msg bookline-chatbot__msg--bot";
 
@@ -103,11 +103,11 @@ function createDecisionButtons(onYes, onNo) {
 
   const btnYes = document.createElement("button");
   btnYes.className = "bookline-chatbot__decision-btn bookline-chatbot__decision-btn--yes";
-  btnYes.textContent = "Sí, me interesa";
+  btnYes.textContent = labelYes;
 
   const btnNo = document.createElement("button");
   btnNo.className = "bookline-chatbot__decision-btn bookline-chatbot__decision-btn--no";
-  btnNo.textContent = "No, gracias";
+  btnNo.textContent = labelNo;
 
   btnYes.addEventListener("click", () => { row.remove(); onYes(); });
   btnNo.addEventListener("click",  () => { row.remove(); onNo();  });
@@ -139,7 +139,14 @@ function initChatbot() {
       <div class="bookline-chatbot__panel" aria-hidden="true">
         <header class="bookline-chatbot__header">
           <span class="bookline-chatbot__title">Bookline</span>
-          <button type="button" class="bookline-chatbot__close" aria-label="Cerrar chat">×</button>
+          <div class="bookline-chatbot__header-actions">
+            <button type="button" class="bookline-chatbot__expand" aria-label="Ampliar chat" title="Ampliar chat">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="bookline-chatbot__close" aria-label="Cerrar chat">×</button>
+          </div>
         </header>
         <div class="bookline-chatbot__messages" role="log" aria-live="polite"></div>
         <form class="bookline-chatbot__form">
@@ -170,14 +177,27 @@ function initChatbot() {
   const panel     = mount.querySelector(".bookline-chatbot__panel");
   const toggle    = mount.querySelector(".bookline-chatbot__toggle");
   const closeBtn  = mount.querySelector(".bookline-chatbot__close");
+  const expandBtn = mount.querySelector(".bookline-chatbot__expand");
   const messagesEl = mount.querySelector(".bookline-chatbot__messages");
   const form      = mount.querySelector(".bookline-chatbot__form");
   const input     = mount.querySelector(".bookline-chatbot__input");
   const sendBtn   = mount.querySelector(".bookline-chatbot__send");
 
+  const SVG_EXPAND   = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const SVG_COMPRESS = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 1v5H1M10 1v5h5M6 15v-5H1M10 15v-5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
   let opened = false;
   let conversationState = null;
   let capturedName = null;
+
+  function toggleExpand() {
+    const isExpanded = panel.classList.toggle("bookline-chatbot__panel--expanded");
+    const label = isExpanded ? "Reducir chat" : "Ampliar chat";
+    expandBtn.setAttribute("aria-label", label);
+    expandBtn.setAttribute("title", label);
+    expandBtn.innerHTML = isExpanded ? SVG_COMPRESS : SVG_EXPAND;
+    sessionStorage.setItem("bookline_expanded", isExpanded ? "1" : "0");
+  }
 
   function scrollToBottom() {
     messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -196,6 +216,12 @@ function initChatbot() {
     panel.setAttribute("aria-hidden", next ? "false" : "true");
     toggle.setAttribute("aria-expanded", next ? "true" : "false");
     if (next) {
+      if (sessionStorage.getItem("bookline_expanded") === "1" && !panel.classList.contains("bookline-chatbot__panel--expanded")) {
+        panel.classList.add("bookline-chatbot__panel--expanded");
+        expandBtn.setAttribute("aria-label", "Reducir chat");
+        expandBtn.setAttribute("title", "Reducir chat");
+        expandBtn.innerHTML = SVG_COMPRESS;
+      }
       appendOpeningOnce();
       input.focus();
     }
@@ -203,8 +229,8 @@ function initChatbot() {
 
   function executeAction(intent) {
     if (!intent || !intent.accion) return;
-    setTimeout(() => {
-      if (intent.accion === "scroll_contacto") {
+    if (intent.accion === "scroll_contacto") {
+      setTimeout(() => {
         const contactSection = document.getElementById("contacto");
         if (contactSection) {
           setOpen(false);
@@ -217,15 +243,32 @@ function initChatbot() {
           setOpen(false);
           window.location.href = "../HTML/index.html#contacto";
         }
-      }
-      if (intent.accion === "abrir_url" && intent.url) {
-        window.open(intent.url, "_blank", "noopener,noreferrer");
-      }
-    }, 3000);
+      }, 3000);
+    }
+    if (intent.accion === "portal_facturacion") {
+      setTimeout(() => {
+        const decisions = createDecisionButtons(
+          () => {
+            window.open("https://app.bookline.ai/signin", "_blank", "noopener,noreferrer");
+            messagesEl.appendChild(createBubble("¡Perfecto! Te he abierto el portal en una nueva pestaña. Si tienes cualquier problema accediendo escríbenos a digame@bookline.ai", "bot"));
+            scrollToBottom();
+          },
+          () => {
+            messagesEl.appendChild(createBubble("Perfecto, ¿en qué más puedo ayudarte?", "bot"));
+            scrollToBottom();
+          },
+          "Sí, quiero acceder",
+          "No, gracias"
+        );
+        messagesEl.appendChild(decisions);
+        scrollToBottom();
+      }, 500);
+    }
   }
 
   toggle.addEventListener("click", () => setOpen(!opened));
   closeBtn.addEventListener("click", () => setOpen(false));
+  expandBtn.addEventListener("click", toggleExpand);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

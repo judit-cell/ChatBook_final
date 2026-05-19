@@ -714,7 +714,7 @@ a.nav-logo:hover img {
 
 .bookline-chatbot__panel {
   width: min(380px, calc(100vw - 2rem));
-  max-height: min(520px, 70vh);
+  max-height: min(520px, calc(70vh - 70px));
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -725,8 +725,21 @@ a.nav-logo:hover img {
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px) scale(0.98);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease,
+              width 0.3s ease, max-height 0.3s ease;
   pointer-events: none;
+}
+
+.bookline-chatbot__panel--expanded {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(700px, calc(80vh - 70px));
+}
+
+@media (max-width: 768px) {
+  .bookline-chatbot__panel--expanded {
+    width: 95vw;
+    max-height: 85vh;
+  }
 }
 
 .bookline-chatbot__widget[data-open="true"] .bookline-chatbot__panel {
@@ -750,20 +763,34 @@ a.nav-logo:hover img {
   font-size: 1rem;
 }
 
-.bookline-chatbot__close {
+.bookline-chatbot__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bookline-chatbot__close,
+.bookline-chatbot__expand {
   background: transparent;
   border: none;
   color: #ffffff;
-  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
-  padding: 0.15rem 0.4rem;
+  padding: 0.25rem 0.4rem;
   border-radius: 4px;
   opacity: 0.85;
   transition: opacity 0.2s, background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.bookline-chatbot__close:hover {
+.bookline-chatbot__close {
+  font-size: 1.5rem;
+}
+
+.bookline-chatbot__close:hover,
+.bookline-chatbot__expand:hover {
   opacity: 1;
   background: rgba(255, 255, 255, 0.12);
 }
