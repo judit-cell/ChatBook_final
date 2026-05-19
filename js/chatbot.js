@@ -1,27 +1,21 @@
 /**
  * Chatbot flotante Bookline — vanilla JS (sin frameworks).
- * Modo híbrido: data.js primero, Groq API si no hay match.
+ * Modo híbrido: data.js primero, Worker proxy si no hay match.
  */
 
 import { intents } from "./data.js";
 
 const OPENING_MESSAGE =
-  "Hola, soy el asistente virtual de Bookline. ¿Quieres saber más sobre precios, integraciones o solicitar una demo?";
+  "¡Hola! Soy el asistente virtual de Bookline. ¿En qué te puedo ayudar? Puedo contarte cómo funciona, resolver tus dudas o ayudarte a solicitar una demo 😊";
 
 const FALLBACK_MESSAGE =
   "Puedo ayudarte con preguntas sobre Bookline, precios, integraciones, soporte o solicitar una demo. ¿Qué te gustaría saber?";
 
 const CHATBOT_COLOR = "#3cccbe";
 
-// ─── Configuración Groq ───────────────────────────────────────────────────────
-const GROQ_API_KEY = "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";
-const GROQ_MODEL   = "llama-3.3-70b-versatile";
-const GROQ_SYSTEM  = `Eres el asistente virtual de Bookline, una empresa española de inteligencia artificial conversacional especializada en hostelería (restaurantes y hoteles).
-Bookline desarrolla asistentes de voz y WhatsApp que gestionan reservas 24/7, integrados con motores de reservas como TheFork, CoverManager, OpenTable y Restoo.
-Responde siempre en español, de forma breve, amable y profesional. Máximo 3 frases.
-Si el usuario pregunta por precios concretos, dile que dependen del proyecto y ofrécele solicitar una propuesta personalizada.
-Si pregunta por soporte técnico o quiere hablar con alguien, da estos contactos: WhatsApp/teléfono +34 993 803 348 y email digame@bookline.ai.
-No inventes datos ni funcionalidades que no existan. Si no sabes algo, ofrece el contacto de soporte.`;
+// ─── Configuración Worker ─────────────────────────────────────────────────────
+const WORKER_URL = "https://bookline-chat-proxy.judit-778.workers.dev";
+const SESSION_ID = crypto.randomUUID();
 
 /** Normaliza texto: minúsculas y sin acentos para comparar keywords. */
 function normalizeText(str) {
@@ -48,27 +42,43 @@ function matchIntent(userText) {
   return null;
 }
 
-/** Llama a la API de Groq y devuelve la respuesta como texto. */
-async function askGroq(userText) {
-  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${GROQ_API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: GROQ_MODEL,
-      max_tokens: 200,
-      messages: [
-        { role: "system", content: GROQ_SYSTEM },
-        { role: "user",   content: userText },
-      ],
-    }),
-  });
+/** Registra un intercambio en el Worker sin esperar respuesta del LLM. */
+async function logToWorker(userText, botReply, intentMatched, accionTriggered) {
+  try {
+    await fetch(WORKER_URL + "/api/log", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        session_id:       SESSION_ID,
+        user_message:     userText,
+        bot_reply:        botReply,
+        page_url:         window.location.href,
+        intent_matched:   intentMatched,
+        accion_triggered: accionTriggered ?? null
+      })
+    });
+  } catch (e) {
+    // Logging falla silenciosamente — no interrumpe la conversación
+  }
+}
 
-  if (!response.ok) throw new Error(`Groq error: ${response.status}`);
+/** Llama al Worker proxy y devuelve la respuesta como texto. */
+async function askWorker(userText, intentMatched = null, accionTriggered = null) {
+  const response = await fetch(WORKER_URL + "/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message:          userText,
+      history:          [],
+      session_id:       SESSION_ID,
+      page_url:         window.location.href,
+      intent_matched:   intentMatched,
+      accion_triggered: accionTriggered
+    })
+  });
+  if (!response.ok) throw new Error(`Worker error: ${response.status}`);
   const data = await response.json();
-  return data.choices[0].message.content.trim();
+  return data.reply;
 }
 
 /**
@@ -328,6 +338,18 @@ function initChatbot() {
       messagesEl.appendChild(createBubble(`Perfecto, ${nombre}. Te llevo ahora al formulario para que podamos contactarte sin compromiso.`, "bot"));
       scrollToBottom();
 
+      fetch(WORKER_URL + "/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id:    SESSION_ID,
+          nombre:        nombre,
+          email:         email,
+          intent_origen: "captura_formulario",
+          page_url:      window.location.href
+        })
+      }).catch(() => {});
+
       setTimeout(() => {
         const contactSection = document.getElementById("contacto");
         const fieldNombre = document.getElementById("contacto-nombre");
@@ -357,6 +379,7 @@ function initChatbot() {
       // Match encontrado → respuesta instantánea desde data.js
       messagesEl.appendChild(createBubble(intent.respuesta, "bot"));
       scrollToBottom();
+      logToWorker(text, intent.respuesta, intent.categoria, intent.accion ?? null);
       if (intent.accion === "preguntar_nombre") {
         input.disabled = true;
         sendBtn.disabled = true;
@@ -383,19 +406,19 @@ function initChatbot() {
         executeAction(intent);
       }
     } else {
-      // Sin match → llamar a Groq con indicador de escritura
+      // Sin match → llamar al Worker proxy con indicador de escritura
       const typingEl = createTypingIndicator();
       messagesEl.appendChild(typingEl);
       scrollToBottom();
 
       try {
-        const groqReply = await askGroq(text);
+        const reply = await askWorker(text, null, null);
         typingEl.remove();
-        messagesEl.appendChild(createBubble(groqReply, "bot"));
+        messagesEl.appendChild(createBubble(reply, "bot"));
       } catch (err) {
         typingEl.remove();
         messagesEl.appendChild(createBubble(FALLBACK_MESSAGE, "bot"));
-        console.warn("Groq API error:", err);
+        console.warn("Worker error:", err);
       }
       scrollToBottom();
     }
@@ -406,6 +429,12 @@ function initChatbot() {
   });
 
   mount.style.setProperty("--bookline-chatbot-accent", CHATBOT_COLOR);
+
+  setTimeout(() => {
+    if (!opened) {
+      setOpen(true);
+    }
+  }, 15000);
 }
 
 document.addEventListener("DOMContentLoaded", initChatbot);

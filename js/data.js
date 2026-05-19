@@ -15,8 +15,8 @@ export const intents = [
       "de qué trata", "de que trata", "a qué os dedicáis", "a que os dedicais",
       "qué hacéis", "que haceis", "qué ofrecéis", "que ofreceis",
       "cuéntame sobre bookline", "cuentame sobre bookline",
-      "qué es", "que es", "quiénes sois", "quienes sois",
-      "sobre bookline", "bookline",
+      "qué hace bookline", "que hace bookline",
+      "quiénes sois", "quienes sois",
       "cómo va", "como va", "de qué se trata", "de que se trata",
       "cuéntame", "cuentame", "cuéntame más", "cuentame mas",
       "me interesa saber más", "me interesa saber mas"
@@ -88,6 +88,31 @@ export const intents = [
       "sistemas de reservas", "plataformas", "con qué trabaja", "reservas online"
     ],
     respuesta: `Nuestros asistentes de voz y WhatsApp se integran con los principales motores de reservas del sector: TheFork, CoverManager, OpenTable, Restoo y muchos otros. ¿Quieres que te expliquemos cómo encajaría en tu negocio?`,
+    accion: "preguntar_nombre",
+  },
+
+  // ─── Periodo de prueba ───────────────────────────────────────────────────
+  {
+    categoria: "periodo_prueba",
+    keywords: [
+      "periodo de prueba", "período de prueba",
+      "periodo de test", "período de test",
+      "prueba gratuita", "prueba gratis",
+      "trial", "free trial",
+      "probar gratis", "probar sin coste",
+      "existe una prueba", "hay una prueba",
+      "puedo probar", "puedo testear",
+      "cómo puedo probar", "como puedo probar",
+      "antes de contratar", "sin compromiso",
+      "demo gratuita", "demo gratis",
+      "ver cómo funciona", "ver como funciona",
+      "funciona de verdad", "es fiable",
+      "puedo verlo antes", "puedo probarlo antes",
+      "periodo de prueba gratuito"
+    ],
+    respuesta: `Sí, ofrecemos un periodo de prueba gratuito para que puedas explorar por ti mismo la operabilidad del asistente en tu negocio real — sin compromiso.<br><br>
+Durante la prueba podrás comprobar cómo gestiona llamadas, crea reservas, responde preguntas frecuentes y se integra con tu motor de reservas.<br><br>
+La mejor forma de empezar es con una demo personalizada donde te mostramos cómo funcionaría exactamente para tu caso. ¿Te la preparamos?`,
     accion: "preguntar_nombre",
   },
 
@@ -339,8 +364,15 @@ Si tienes problemas para entrar, contacta con nuestro equipo:<br>
       "cuándo puedo empezar", "cuánto tiempo", "proceso de alta",
       "cómo me doy de alta", "cómo empiezo"
     ],
-    respuesta:
-      "El proceso tiene 3 pasos: reunión inicial, configuración del asistente y activación con tu proveedor de telefonía. En pocos días puedes estar operativo.",
+    respuesta: `Activar Bookline es rápido y sencillo. El proceso tiene 3 pasos:<br><br>
+<strong>01 — Descubrimiento</strong><br>
+Una reunión inicial para entender tu negocio, tus canales y tus necesidades.<br><br>
+<strong>02 — Configuración</strong><br>
+Personalizamos el asistente: tono, preguntas frecuentes, horarios, integraciones con tu motor de reservas.<br><br>
+<strong>03 — Activación y lanzamiento</strong><br>
+Coordinamos la activación con tu proveedor de telefonía. Nuestro equipo se encarga de todo.<br><br>
+En pocos días puedes estar operativo. ¿Quieres que te lo expliquemos para tu caso concreto?`,
+    accion: "preguntar_nombre",
   },
 
   // ─── Seguridad / privacidad ───────────────────────────────────────────────
@@ -474,11 +506,39 @@ El asistente detecta automáticamente el idioma del cliente y responde en consec
     accion: "preguntar_nombre",
   },
 
+  // ─── Cobertura geográfica ─────────────────────────────────────────────────
+  {
+    categoria: "cobertura_geografica",
+    keywords: [
+      "trabajáis en", "trabajais en", "operáis en", "operais en",
+      "disponible en", "disponibles en", "tenéis en", "teneis en",
+      "estáis en", "estais en", "cubrís", "cubris",
+      "dónde operáis", "donde operais", "dónde trabajáis", "donde trabajais",
+      "en qué países", "en que paises", "qué países", "que paises",
+      "qué mercados", "que mercados", "mercados",
+      "internacional", "internacionales", "fuera de españa",
+      "españa", "andorra", "méxico", "mexico", "argentina",
+      "colombia", "chile", "perú", "peru", "uruguay", "venezuela",
+      "francia", "italia", "portugal", "alemania", "reino unido",
+      "uk", "estados unidos", "usa", "latam", "latinoamérica", "latinoamerica",
+      "europa", "america", "américa",
+      "tenéis presencia", "teneis presencia",
+      "llegáis a", "llegais a", "llegáis",
+      "en qué países trabajáis", "en que paises trabajais",
+      "dónde estáis presentes", "donde estais presentes",
+      "mi país", "mi pais", "mi ciudad", "mi región", "mi region"
+    ],
+    respuesta: `Sí, trabajamos en más de 20 países. Tenemos presencia en España, Andorra, Francia, Italia, Portugal, Reino Unido, México, Colombia, Chile y seguimos expandiéndonos.<br><br>
+¿Quieres que te informemos sobre la disponibilidad en tu mercado y las condiciones para tu negocio?`,
+    accion: "preguntar_nombre",
+  },
+
   // ─── Integraciones PMS ───────────────────────────────────────────────────
   {
     categoria: "integraciones_pms",
     keywords: [
-      "pms", "opera", "mews", "cloudbeds", "property management",
+      "pms", "opera pms", "oracle opera", "integración con opera", "integracion con opera",
+      "sistema opera", "mews", "cloudbeds", "property management",
       "sistema de gestión hotelera", "integración hotelera", "hotel",
       "software hotel", "gestión hotelera", "pms hotelero"
     ],
@@ -538,6 +598,75 @@ Esto garantiza que el número esté verificado, los mensajes sean seguros y la c
     respuesta: `Puedes encontrar todos los datos asociados a tu facturación entrando en el portal cliente, en el apartado de facturación. Ahí podrás descargar toda la información relacionada a tu bot y cuenta.<br><br>
 ¿Quieres acceder ahora al portal?`,
     accion: "portal_facturacion",
+  },
+
+  // ─── Integración con software específico ─────────────────────────────────
+  {
+    categoria: "integracion_especifica",
+    keywords: [
+      "integración con dish", "integracion con dish", "dish",
+      "integración con revo", "integracion con revo", "revo",
+      "integración con hosteltáctil", "hosteltáctil", "hostelactil",
+      "integración con agora", "agora pos",
+      "integración con omnivore", "omnivore",
+      "integración con lightspeed", "lightspeed",
+      "integración con oracle", "oracle hospitality",
+      "tenéis integración con", "teneis integracion con",
+      "funcionáis con", "funciona con"
+    ],
+    respuesta: `Actualmente estamos integrados con más de 21 softwares del sector: TheFork, CoverManager, OpenTable, Restoo, Mews, Cloudbeds y muchos más.<br><br>
+Si quieres saber si tenemos integración con tu software concreto, dinos cuál usas y te confirmamos:<br><br>
+<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
+<a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a>`,
+    accion: null,
+  },
+
+  // ─── Activación e instalación ─────────────────────────────────────────────
+  {
+    categoria: "activacion",
+    keywords: [
+      "cómo se activa", "como se activa",
+      "cómo se instala", "como se instala",
+      "cómo funciona la activación", "como funciona la activacion",
+      "cómo lo activo", "como lo activo",
+      "cómo se pone en marcha", "como se pone en marcha",
+      "robot telefónico", "robot telefonico",
+      "cómo se activa el teléfono", "como se activa el telefono",
+      "cómo se activa en el restaurante", "como se activa en el restaurante",
+      "desvío telefónico", "desvio telefonico",
+      "centralita", "extensión telefónica", "extension telefonica",
+      "número de teléfono", "cambiar el número", "prefijo",
+      "proveedor de telefonía", "proveedor de telefonia",
+      "puesta en marcha"
+    ],
+    respuesta: `Activar Bookline es sencillo y nuestro equipo te acompaña en todo el proceso. Hay varias formas según tu configuración:<br><br>
+📞 <strong>Desvío telefónico</strong> — redirigimos las llamadas de tu número actual al asistente. Sin cambiar nada en tu negocio.<br><br>
+🔢 <strong>Número de Google y web</strong> — actualizamos el número que aparece en Google Maps y tu web con el del asistente (con el prefijo de tu ciudad).<br><br>
+☎️ <strong>Centralita integrada</strong> — el asistente se integra como una extensión más de tu sistema telefónico actual.<br><br>
+En cualquier caso, nuestro equipo de soporte se encarga de la activación técnica con tu autorización. ¿Quieres que te lo expliquemos para tu caso concreto?`,
+    accion: "preguntar_nombre",
+  },
+
+  // ─── Requisitos mínimos ───────────────────────────────────────────────────
+  {
+    categoria: "requisitos_minimos",
+    keywords: [
+      "mínimo de comensales", "minimo de comensales",
+      "máximo de comensales", "maximo de comensales",
+      "comensales mínimos", "comensales maximos",
+      "tamaño mínimo", "tamano minimo",
+      "restaurante pequeño", "restaurante pequeno",
+      "negocio pequeño", "negocio pequeno",
+      "pocas mesas", "poco volumen",
+      "cuántas reservas", "cuantas reservas",
+      "mínimo de reservas", "minimo de reservas",
+      "requisitos mínimos", "requisitos minimos",
+      "para cualquier tamaño", "para cualquier tamano",
+      "sirve para negocios pequeños", "sirve para negocios pequenos"
+    ],
+    respuesta: `No existe un mínimo ni máximo de comensales para activar Bookline. El asistente se adapta a tu volumen de reservas, sea cual sea.<br><br>
+Lo que sí podemos ayudarte a definir es cómo quieres gestionar las reservas según el aforo y las características de tu negocio — eso lo configuramos juntos en el proceso de activación. ¿Quieres que te lo expliquemos?`,
+    accion: "preguntar_nombre",
   },
 
   // ─── Fallback ─────────────────────────────────────────────────────────────
