@@ -21,7 +21,7 @@ export const intents = [
       "cuéntame", "cuentame", "cuéntame más", "cuentame mas",
       "me interesa saber más", "me interesa saber mas"
     ],
-    respuesta: `Bookline es una empresa de inteligencia artificial conversacional especializada en hostelería. Desarrollamos asistentes de voz y WhatsApp que gestionan reservas 24/7, integrados con los principales motores del sector: TheFork, CoverManager, OpenTable, Restoo y muchos otros. ¿Quieres que te expliquemos cómo encajaría en tu negocio?`,
+    respuesta: `Bookline es una empresa de inteligencia artificial conversacional especializada en hostelería. Desarrollamos asistentes de voz y WhatsApp que gestionan reservas 24/7, integrados con los principales motores del sector: OpenTable, SevenRooms, TheFork, Plateform, Zenchef, CoverManager, Restoo, Octotable y muchos más. ¿Quieres que te expliquemos cómo encajaría en tu negocio?`,
     accion: "preguntar_nombre",
   },
 
@@ -87,7 +87,7 @@ export const intents = [
       "se integra", "con qué sistemas", "qué sistemas", "qué software",
       "sistemas de reservas", "plataformas", "con qué trabaja", "reservas online"
     ],
-    respuesta: `Nuestros asistentes de voz y WhatsApp se integran con los principales motores de reservas del sector: TheFork, CoverManager, OpenTable, Restoo y muchos otros. ¿Quieres que te expliquemos cómo encajaría en tu negocio?`,
+    respuesta: `Nuestros asistentes de voz y WhatsApp se integran con los principales motores de reservas del sector: OpenTable, SevenRooms, TheFork, Plateform, Zenchef, CoverManager, Restoo, Octotable y muchos más. ¿Quieres que te expliquemos cómo encajaría en tu negocio?`,
     accion: "preguntar_nombre",
   },
 
@@ -166,8 +166,8 @@ La mejor forma de empezar es con una demo personalizada donde te mostramos cómo
     ],
     respuesta: `⚠️ Entendemos que esto es urgente — cada llamada perdida es una reserva que no entra.<br><br>
 Contacta ahora con nuestro equipo de soporte técnico:<br><br>
-<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 WhatsApp — respuesta inmediata</a><br>
-<a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a><br>
+<a href="https://wa.me/34933803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
+<a href="tel:+34933803348">📞 Llamar al +34 933 803 348</a><br>
 <a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a><br><br>
 Indícanos el nombre de tu negocio y que es una incidencia urgente para atenderte con prioridad.`,
     accion: null,
@@ -189,8 +189,8 @@ Indícanos el nombre de tu negocio y que es una incidencia urgente para atendert
       "asistencia técnica", "asistencia tecnica"
     ],
     respuesta: `Lamentamos que estés teniendo problemas. Nuestro equipo de soporte está aquí para ayudarte:<br><br>
-<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
-<a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a><br>
+<a href="https://wa.me/34933803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
+<a href="tel:+34933803348">📞 Llamar al +34 933 803 348</a><br>
 <a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a><br><br>
 Cuéntanos qué está pasando y lo resolvemos lo antes posible.`,
     accion: null,
@@ -240,8 +240,9 @@ Cuéntanos qué está pasando y lo resolvemos lo antes posible.`,
       "contactar con alguien"
     ],
     respuesta: `Por supuesto, puedes hablar directamente con nuestro equipo:<br><br>
-<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
-<a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a><br><br>
+<a href="https://wa.me/34933803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
+<a href="tel:+34933803348">📞 Llamar al +34 933 803 348</a><br>
+<a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a><br><br>
 Estaremos encantados de atenderte.`,
   },
 
@@ -258,8 +259,9 @@ Estaremos encantados de atenderte.`,
     respuesta: `Puedes acceder a tu portal cliente aquí:<br><br>
 <a href="https://app.bookline.ai/signin" target="_blank" rel="noopener noreferrer">🔐 Abrir portal cliente</a><br><br>
 Si tienes problemas para entrar, contacta con nuestro equipo:<br>
-<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
-<a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a>`,
+<a href="https://wa.me/34933803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
+<a href="tel:+34933803348">📞 Llamar al +34 933 803 348</a><br>
+<a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a>`,
   },
 
   // ─── Idiomas ──────────────────────────────────────────────────────────────
@@ -417,13 +419,19 @@ En pocos días puedes estar operativo. ¿Quieres que te lo expliquemos para tu c
       "que sectores", "a quién va dirigido", "a quien va dirigido",
       "para quién es", "para quien es", "qué tipo de empresas",
       "que tipo de empresas", "puedo poner", "puedo usar",
-      "funciona para", "vale para", "sirve para"
+      "funciona para", "vale para", "sirve para",
+      "albergue", "albergues", "hostel", "hostels",
+      "emisora de taxis", "servicio de taxi",
+      "movilidad", "transporte", "glamping"
     ],
-    respuesta: `Bookline está especializado en el sector <strong>hospitality</strong>: restaurantes, hoteles y campings. Son los negocios donde la gestión de reservas y la atención al cliente por teléfono y WhatsApp marca más la diferencia.<br><br>
-Si tu negocio es de otro sector, es posible que no seamos la solución más adecuada para ti, pero puedes consultarnos y te orientamos sin compromiso:<br><br>
-<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
-<a href="tel:+34993803348">📞 Llamar al +34 993 803 348</a><br>
-<a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a>`,
+    respuesta: `Bookline está especializado en el sector <strong>hospitality y movilidad</strong>. Trabajamos con:<br><br>
+🍽️ <strong>Restaurantes</strong> — gestión de reservas y llamadas 24/7<br>
+🏨 <strong>Hoteles</strong> — integración con PMS y atención multilingüe<br>
+⛺ <strong>Campings y glamping</strong> — gestión de temporada alta sin perder llamadas<br>
+🛏️ <strong>Albergues y hostels</strong> — reservas automatizadas<br>
+🚕 <strong>Servicios de taxi</strong> — gestión de llamadas y solicitudes<br><br>
+¿En qué tipo de negocio estás pensando?`,
+    accion: "preguntar_nombre",
   },
 
   // ─── ROI / resultados ─────────────────────────────────────────────────────
@@ -431,8 +439,7 @@ Si tu negocio es de otro sector, es posible que no seamos la solución más adec
     categoria: "roi",
     keywords: [
       "rentabilidad", "roi", "ingresos", "ganar más", "retorno",
-      "cuánto gano", "vale la pena", "merece la pena", "resultados",
-      "casos de éxito", "ejemplos", "qué resultados"
+      "cuánto gano", "vale la pena", "merece la pena"
     ],
     respuesta:
       "Nuestros clientes capturan reservas que antes se perdían fuera de horario, reducen no-shows hasta un 15% y aumentan reseñas positivas en Google más de un 25%. El retorno depende de tu volumen, pero lo calculamos juntos en la demo.",
@@ -552,15 +559,27 @@ Los detalles técnicos dependen de cada proyecto. ¿Quieres que te preparemos un
   {
     categoria: "testimonios",
     keywords: [
-      "clientes", "referencias", "casos de éxito", "quien usa bookline",
-      "quién usa bookline", "ejemplos", "testimonios", "goiko", "azotea",
-      "medplaya", "restaurante cliente", "hotel cliente", "caso real"
+      "caso de éxito", "caso de exito", "casos de éxito", "casos de exito",
+      "testimonio", "testimonios", "opiniones",
+      "referencias", "clientes reales", "ejemplos reales",
+      "qué dicen vuestros clientes", "que dicen vuestros clientes",
+      "alguien lo usa", "quién lo usa", "quien lo usa",
+      "restaurantes que usan bookline", "hoteles que usan bookline",
+      "funciona de verdad", "está probado", "esta probado",
+      "resultados reales", "resultados", "qué resultados",
+      "campingred", "medplaya", "prosciutteria", "la prosciutteria",
+      "goiko", "grupo azotea", "santo remedio", "sibuya",
+      "shoronpo", "gyoza bistro"
     ],
-    respuesta: `Algunos de nuestros clientes:<br><br>
-🍔 <strong>Goiko</strong> — cadena de hamburgueserías líder en España<br>
-🍽️ <strong>Grupo Azotea</strong> — grupo de restauración premium en Madrid<br>
-🏖️ <strong>Medplaya</strong> — cadena hotelera con establecimientos en la costa española<br><br>
-Gestionan miles de reservas al mes con los asistentes de Bookline. ¿Quieres ver cómo funcionaría en tu negocio?`,
+    respuesta: `Más de 1.800 negocios confían en Bookline. Aquí tienes tres casos reales con resultados concretos:<br><br>
+🏨 <strong>MedPlaya</strong> — €5,4M en ingresos potenciales gestionados con IA<br>
+<a href="https://bookline.ai/casos-de-exito/medplaya" target="_blank" rel="noopener noreferrer">→ Leer caso de éxito</a><br><br>
+⛺ <strong>CampingRed</strong> — Escalan conversión y digitalizan el sector caravaning<br>
+<a href="https://bookline.ai/casos-de-exito/campingred" target="_blank" rel="noopener noreferrer">→ Leer caso de éxito</a><br><br>
+🍽️ <strong>La Prosciutteria</strong> — Más de 38.000€ de valor aportado<br>
+<a href="https://bookline.ai/casos-de-exito/la-prosciutteria" target="_blank" rel="noopener noreferrer">→ Leer caso de éxito</a><br><br>
+<a href="https://bookline.ai/casos-de-exito" target="_blank" rel="noopener noreferrer">Ver todos los casos de éxito →</a><br><br>
+¿Quieres ver cómo funcionaría en tu negocio concreto?`,
     accion: "preguntar_nombre",
   },
 
@@ -614,9 +633,10 @@ Esto garantiza que el número esté verificado, los mensajes sean seguros y la c
       "tenéis integración con", "teneis integracion con",
       "funcionáis con", "funciona con"
     ],
-    respuesta: `Actualmente estamos integrados con más de 21 softwares del sector: TheFork, CoverManager, OpenTable, Restoo, Mews, Cloudbeds y muchos más.<br><br>
+    respuesta: `Actualmente estamos integrados con más de 21 softwares del sector: OpenTable, SevenRooms, TheFork, Plateform, Zenchef, CoverManager, Restoo, Octotable y muchos más.<br><br>
 Si quieres saber si tenemos integración con tu software concreto, dinos cuál usas y te confirmamos:<br><br>
-<a href="https://wa.me/34993803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
+<a href="https://wa.me/34933803348" target="_blank" rel="noopener noreferrer">💬 Escribir por WhatsApp</a><br>
+<a href="tel:+34933803348">📞 Llamar al +34 933 803 348</a><br>
 <a href="mailto:digame@bookline.ai">📧 digame@bookline.ai</a>`,
     accion: null,
   },

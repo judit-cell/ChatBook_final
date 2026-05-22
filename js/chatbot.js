@@ -119,8 +119,16 @@ function createDecisionButtons(onYes, onNo, labelYes = "Sí, me interesa", label
   btnNo.className = "bookline-chatbot__decision-btn bookline-chatbot__decision-btn--no";
   btnNo.textContent = labelNo;
 
-  btnYes.addEventListener("click", () => { row.remove(); onYes(); });
-  btnNo.addEventListener("click",  () => { row.remove(); onNo();  });
+  function disableButtons(selected) {
+    btnYes.disabled = true;
+    btnNo.disabled = true;
+    wrap.style.pointerEvents = "none";
+    if (selected === "yes") { btnNo.style.opacity  = "0.35"; }
+    else                    { btnYes.style.opacity = "0.35"; }
+  }
+
+  btnYes.addEventListener("click", () => { disableButtons("yes"); onYes(); });
+  btnNo.addEventListener("click",  () => { disableButtons("no");  onNo();  });
 
   wrap.appendChild(btnYes);
   wrap.appendChild(btnNo);
