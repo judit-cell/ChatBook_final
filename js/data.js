@@ -394,7 +394,7 @@ En pocos días puedes estar operativo. ¿Quieres que te lo expliquemos para tu c
     categoria: "contrato",
     keywords: [
       "contrato", "permanencia", "compromiso", "puedo cancelar",
-      "baja", "darme de baja", "duración", "meses mínimos",
+      "darme de baja", "quiero darme de baja", "duración del contrato", "meses mínimos",
       "hay permanencia", "me puedo ir cuando quiera"
     ],
     respuesta:
@@ -472,12 +472,13 @@ En pocos días puedes estar operativo. ¿Quieres que te lo expliquemos para tu c
   {
     categoria: "redirigir_formulario",
     keywords: [
-      "sí", "si", "vale", "ok", "claro", "perfecto", "adelante",
-      "me interesa", "quiero propuesta", "quiero presupuesto",
+      "me interesa", "sí, me interesa", "si, me interesa",
+      "sí, quiero", "si, quiero", "sí, adelante", "si, adelante",
+      "quiero propuesta", "quiero presupuesto", "quiero una propuesta",
       "preparadme una propuesta", "enviadme el formulario",
-      "formulario", "quiero solicitar demo", "quiero una propuesta",
+      "formulario", "quiero solicitar demo",
       "mándame información", "mandame información", "envíame información",
-      "quiero que me contactéis", "contactadme", "genial", "de acuerdo"
+      "quiero que me contactéis", "contactadme", "de acuerdo"
     ],
     respuesta:
       "Perfecto. Te llevo al formulario para que puedas dejar tus datos y recibir una propuesta personalizada.",
@@ -533,7 +534,24 @@ El asistente detecta automáticamente el idioma del cliente y responde en consec
       "llegáis a", "llegais a", "llegáis",
       "en qué países trabajáis", "en que paises trabajais",
       "dónde estáis presentes", "donde estais presentes",
-      "mi país", "mi pais", "mi ciudad", "mi región", "mi region"
+      "mi país", "mi pais", "mi ciudad", "mi región", "mi region",
+      "madrid", "barcelona", "valencia", "sevilla", "bilbao",
+      "málaga", "malaga", "zaragoza", "murcia", "palma", "mallorca",
+      "ibiza", "menorca", "tenerife", "gran canaria", "las palmas",
+      "alicante", "córdoba", "cordoba", "valladolid", "vigo",
+      "gijón", "gijon", "granada", "vitoria", "san sebastián",
+      "san sebastian", "donostia", "pamplona", "santander",
+      "logroño", "logrono", "burgos", "salamanca", "toledo",
+      "cádiz", "cadiz", "huelva", "almería", "almeria", "jaén", "jaen",
+      "castellón", "castellon", "tarragona", "girona", "lleida",
+      "oviedo", "a coruña", "a coruna", "santiago de compostela",
+      "badajoz", "cáceres", "caceres", "mérida", "merida",
+      "ciudad real", "albacete", "cuenca", "guadalajara",
+      "cataluña", "cataluna", "andalucía", "andalucia",
+      "madrid capital", "comunidad valenciana", "país vasco",
+      "pais vasco", "galicia", "canarias", "baleares",
+      "costa del sol", "costa brava", "costa blanca",
+      "islas canarias", "islas baleares"
     ],
     respuesta: `Sí, trabajamos en más de 20 países. Tenemos presencia en España, Andorra, Francia, Italia, Portugal, Reino Unido, México, Colombia, Chile y seguimos expandiéndonos.<br><br>
 ¿Quieres que te informemos sobre la disponibilidad en tu mercado y las condiciones para tu negocio?`,

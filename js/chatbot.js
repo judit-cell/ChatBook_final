@@ -148,6 +148,56 @@ function createTypingIndicator() {
   return row;
 }
 
+function looksLikeName(text) {
+  const trimmed = text.trim();
+  if (trimmed.length > 40) return false;
+  if (trimmed.length < 2) return false;
+  if (/[¿?¡!]/.test(trimmed)) return false;
+  const questionWords = [
+    "trabajáis","trabajais","tenéis","teneis","podéis","podeis",
+    "hacéis","haceis","cuánto","cuanto","cómo","como","qué","que",
+    "dónde","donde","cuándo","cuando","quién","quien",
+    "funciona","integra","precio","coste","puedo","puedes",
+    "hay","tiene","existe","sois","soy","estoy","quiero",
+    "necesito","busco","andorra","españa","madrid","barcelona",
+    "valencia","sevilla","bilbao","malaga","zaragoza","murcia",
+    "palma","mallorca","ibiza","tenerife","gran canaria","alicante",
+    "cordoba","valladolid","vigo","gijon","granada","vitoria",
+    "pamplona","santander","burgos","salamanca","toledo","cadiz",
+    "huelva","almeria","castellon","tarragona","girona","oviedo",
+    "badajoz","caceres","albacete","cataluna","andalucia","galicia",
+    "canarias","baleares","costa","islas","provincia","ciudad",
+    "capital","region","zona","area","comunidad",
+    "portugal","francia","italia","reino unido",
+    "mexico","colombia","chile","argentina","latam"
+  ];
+  const normalized = trimmed.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  for (const word of questionWords) {
+    const normalizedWord = word.normalize("NFD").replace(/\p{M}/gu, "");
+    if (normalized.includes(normalizedWord)) return false;
+  }
+  if (/\d/.test(trimmed)) return false;
+  return true;
+}
+
+function looksLikeLocation(text) {
+  const locations = [
+    "madrid", "barcelona", "valencia", "sevilla", "bilbao",
+    "malaga", "zaragoza", "murcia", "palma", "mallorca",
+    "ibiza", "tenerife", "alicante", "cordoba", "valladolid",
+    "vigo", "gijon", "granada", "vitoria", "pamplona",
+    "santander", "burgos", "salamanca", "toledo", "cadiz",
+    "huelva", "almeria", "castellon", "tarragona", "girona",
+    "oviedo", "badajoz", "caceres", "albacete", "andorra",
+    "portugal", "francia", "italia", "mexico", "colombia",
+    "chile", "argentina", "canarias", "baleares", "cataluna",
+    "andalucia", "galicia"
+  ];
+  const normalized = text.toLowerCase()
+    .normalize("NFD").replace(/\p{M}/gu, "");
+  return locations.some(loc => normalized.includes(loc));
+}
+
 function initChatbot() {
   const mount = document.getElementById("bookline-chatbot");
   if (!mount) return;
@@ -304,13 +354,38 @@ function initChatbot() {
       conversationState = null;
       input.placeholder = "Escribe tu pregunta…";
 
-      if (text.length < 2 || text.length > 40) {
-        messagesEl.appendChild(createBubble("No he entendido bien tu nombre, ¿puedes repetirlo?", "bot"));
-        conversationState = "awaiting_name";
-        input.placeholder = "Escribe tu nombre...";
-        scrollToBottom();
+      if (!looksLikeName(text)) {
+        conversationState = null;
+        input.placeholder = "Escribe tu pregunta…";
         input.disabled = false;
         sendBtn.disabled = false;
+        const transitionMsg = looksLikeLocation(text)
+          ? "Entendido — déjame contarte sobre nuestra cobertura."
+          : "Entendido, déjame ayudarte con eso.";
+        messagesEl.appendChild(createBubble(transitionMsg, "bot"));
+        scrollToBottom();
+        const intent = matchIntent(text);
+        if (intent) {
+          messagesEl.appendChild(createBubble(intent.respuesta, "bot"));
+          scrollToBottom();
+          logToWorker(text, intent.respuesta, intent.categoria, intent.accion ?? null);
+          if (intent.accion && intent.accion !== "preguntar_nombre") {
+            executeAction(intent);
+          }
+        } else {
+          const typingEl = createTypingIndicator();
+          messagesEl.appendChild(typingEl);
+          scrollToBottom();
+          try {
+            const reply = await askWorker(text, null, null);
+            typingEl.remove();
+            messagesEl.appendChild(createBubble(reply, "bot"));
+          } catch {
+            typingEl.remove();
+            messagesEl.appendChild(createBubble(FALLBACK_MESSAGE, "bot"));
+          }
+          scrollToBottom();
+        }
         return;
       }
 
